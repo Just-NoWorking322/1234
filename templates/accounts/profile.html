@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0"><i class="bi bi-person-circle text-primary"></i> Личный кабинет</h2>
+        <span class="badge bg-success fs-6"><i class="bi bi-check-circle"></i> Авторизован</span>
+    </div>
+
+    <div class="alert alert-info">
+        Данные загружены из модели <code>CustomUser</code>. Страница защищена <code>@login_required</code>.
+    </div>
+
+    <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item"><strong>Логин (username):</strong> {{ user.username }}</li>
+        <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+        <li class="list-group-item"><strong>Телефон:</strong> {{ user.phone|default:"Не указан" }}</li>
+        <li class="list-group-item"><strong>О себе:</strong> {{ user.bio|default:"Нет описания" }}</li>
+        <li class="list-group-item"><strong>Статус администратора:</strong> {% if user.is_staff %} Да (Staff) {% else %} Студент {% endif %}</li>
+        <li class="list-group-item"><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y H:i" }}</li>
+    </ul>
+
+    <div class="d-flex gap-2">
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Выйти из аккаунта
+        </a>
+        {% if user.is_staff %}
+            <a href="/admin/" target="_blank" class="btn btn-dark">
+                <i class="bi bi-shield-lock"></i> Панель администратора
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

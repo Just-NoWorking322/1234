@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Вход на сайт{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 p-4">
+    <h3 class="fw-bold mb-3 text-center"><i class="bi bi-box-arrow-in-right text-primary"></i> Вход в аккаунт</h3>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Выводим форму построчно -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Имя пользователя (username):</label>
+            {{ form.username }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Пароль (password):</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+            Войти
+        </button>
+    </form>
+
+    <div class="text-center mt-3 text-muted">
+        Еще нет профиля? <a href="{% url 'register' %}">Зарегистрироваться</a>
+    </div>
+</div>
+{% endblock %}

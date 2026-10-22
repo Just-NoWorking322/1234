@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Форма добавления заметки -->
+    <div class="col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm p-3">
+            <h4 class="fw-bold mb-3"><i class="bi bi-pencil-square text-success"></i> Новая заметка</h4>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Заголовок</label>
+                    <input type="text" name="title" class="form-control" placeholder="Тема заметки" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Содержимое</label>
+                    <textarea name="content" class="form-control" rows="4" placeholder="Текст заметки..." required></textarea>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="is_secret" id="secretCheck">
+                    <label class="form-check-label" for="secretCheck">Секретная заметка</label>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold">Добавить заметку</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Список заметок -->
+    <div class="col-lg-8">
+        <h4 class="fw-bold mb-3"><i class="bi bi-journal-bookmark text-primary"></i> Мои приватные записи ({{ notes.count }})</h4>
+        <div class="row g-3">
+            {% for note in notes %}
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-3 {% if note.is_secret %}bg-warning-subtle border-warning{% endif %}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="fw-bold mb-1">{{ note.title }}</h5>
+                        {% if note.is_secret %}
+                            <span class="badge bg-warning text-dark"><i class="bi bi-lock-fill"></i> Секретно</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-secondary small mt-2 mb-3 flex-grow-1" style="white-space: pre-line;">{{ note.content }}</p>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <small class="text-muted">{{ note.created_at|date:"d.m.Y H:i" }}</small>
+                        <a href="{% url 'note_delete' note.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить заметку?');">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-4 text-muted">
+                У вас еще нет сохраненных заметок. Добавьте первую слева!
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
